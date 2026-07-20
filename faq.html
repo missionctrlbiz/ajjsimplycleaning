@@ -1,0 +1,581 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Frequently Asked Questions about AJJ Simply Home Cleaning services in Luton, UK. Find answers to your questions about booking, services, and policies.">
+    <meta name="author" content="AJJ Simply Home Cleaning Services">
+
+    <title>FAQs | AJJ Simply Home Cleaning</title>
+
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/themify-icons.css">
+    <link rel="stylesheet" href="assets/css/elegant-line-icons.css">
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/slick.min.css">
+    <link rel="stylesheet" href="assets/css/slider.css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/nice-select.css">
+    <link rel="stylesheet" href="assets/css/odometer.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+
+    <style>
+        .faq-modern {
+            padding: 80px 0 60px;
+        }
+        .faq-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+        .faq-intro h2 {
+            font-size: 38px;
+            color: #5C3A52;
+            margin-bottom: 15px;
+        }
+        .faq-intro p {
+            color: #6B5B66;
+            font-size: 17px;
+        }
+        .faq-column {
+            margin-bottom: 30px;
+        }
+        .faq-item {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(92, 58, 82, 0.06);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+        .faq-item:hover {
+            box-shadow: 0 4px 20px rgba(92, 58, 82, 0.1);
+        }
+        .faq-item.active-acc {
+            box-shadow: 0 4px 24px rgba(92, 58, 82, 0.12);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            background: #fff;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #5C3A52;
+            transition: all 0.3s ease;
+        }
+        .faq-question:hover {
+            color: #E36DA6;
+        }
+        .faq-question:focus {
+            outline: none;
+        }
+        .faq-question .q-icon {
+            width: 32px;
+            height: 32px;
+            background: #FDF6FA;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #E36DA6;
+            font-size: 13px;
+            margin-right: 14px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .faq-item.active-acc .q-icon {
+            background: #E36DA6;
+            color: #fff;
+        }
+        .faq-question .q-text {
+            flex: 1;
+            padding-right: 12px;
+        }
+        .faq-question .q-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #B98AC9;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .faq-item.active-acc .q-toggle {
+            transform: rotate(180deg);
+            color: #E36DA6;
+        }
+        .faq-answer {
+            padding: 0 24px 24px 70px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #6B5B66;
+        }
+        .faq-answer a {
+            color: #E36DA6;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .faq-answer a:hover {
+            color: #B98AC9;
+            text-decoration: underline;
+        }
+        .faq-answer .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .faq-answer .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FDF6FA;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #5C3A52;
+            transition: all 0.2s ease;
+        }
+        .faq-answer .contact-pill:hover {
+            background: #E36DA6;
+            color: #fff;
+        }
+        .faq-answer .contact-pill i {
+            color: #E36DA6;
+            font-size: 14px;
+        }
+        .faq-answer .contact-pill:hover i {
+            color: #fff;
+        }
+        .faq-answer ul {
+            padding-left: 18px;
+            margin: 10px 0;
+        }
+        .faq-answer ul li {
+            margin-bottom: 6px;
+        }
+        .faq-answer ul li i {
+            color: #E36DA6;
+            margin-right: 8px;
+            font-size: 12px;
+        }
+        @media (max-width: 992px) {
+            .faq-answer {
+                padding-left: 24px;
+            }
+        }
+    </style>
+
+    <script src="assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
+</head>
+
+<body class="header-1">
+    <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+
+    <div class="site-preloader-wrap">
+        <div class="spinner"></div>
+    </div><!-- /.site-preloader-wrap -->
+
+    <header class="header header-one">
+        <div class="top-header-one top-bar">
+            <div class="container">
+                <div class="top-bar-inner">
+                    <div class="top-left">
+                        <ul>
+                            <li><a href="tel:+447853831358">+44 7853 831358</a></li>
+                            <li><a href="mailto:info@ajjsimplyhomeservices.co.uk">info@ajjsimplyhomeservices.co.uk</a></li>
+                        </ul>
+                    </div>
+                    <div class="top-right">
+                        <ul class="top-social">
+                            <li><a href="https://www.facebook.com/ajjsimplycleaning" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="https://www.instagram.com/ajjsimplycleaning" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                            <li><a href="https://wa.me/447853831358" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div><!-- /.top-bar -->
+        <div class="primary-header-one primary-header">
+            <div class="container">
+                <div class="primary-header-inner">
+                    <div class="header-logo">
+                        <a href='index.html'>
+                            <img src="assets/img/logo-dark.png" alt="AJJ Simply Home Cleaning" />
+                        </a>
+                    </div><!-- /.header-logo -->
+                    <div class="header-menu-wrap">
+                        <ul class="dl-menu">
+                            <li><a href='index.html'>Home</a></li>
+                            <li><a href='about-us.html'>About Us</a></li>
+                            <li><a href="services.html">Our Services</a>
+                                <ul>
+                                    <li><a href='regular-cleaning.html'>Regular Home Cleaning</a></li>
+                                    <li><a href='deep-cleaning.html'>Deep Cleaning</a></li>
+                                    <li><a href='end-of-tenancy.html'>End of Tenancy</a></li>
+                                    <li><a href='special-occasion.html'>Special Occasion</a></li>
+                                </ul>
+                            </li>
+                            <li><a href='faq.html'>FAQs</a></li>
+                            <li><a href='contact.html'>Contact Us</a></li>
+                        </ul>
+                    </div><!-- /.header-menu-wrap -->
+                    <div class="header-right">
+                        <a class="header-btn" href="contact.html">Book A Cleaner<span></span></a>
+                        <div class="mobile-menu-icon">
+                            <div class="burger-menu">
+                                <div class="line-menu line-half first-line"></div>
+                                <div class="line-menu"></div>
+                                <div class="line-menu line-half last-line"></div>
+                            </div>
+                        </div>
+                    </div><!-- /.header-right -->
+                </div><!-- /.primary-header-one-inner -->
+            </div>
+        </div><!-- /.primary-header-one -->
+    </header><!-- /.header-one -->
+
+    <!-- Page Header -->
+    <section class="page-header padding">
+        <div class="container">
+            <div class="page-content text-center">
+                <h2 class="wow fadeInUp" data-wow-delay="0">Frequently Asked Questions</h2>
+                <p class="wow fadeInUp" data-wow-delay="200ms">Everything you need to know about our cleaning services in Luton.</p>
+            </div>
+        </div>
+    </section><!-- /.page-header -->
+
+    <!-- FAQ Section -->
+    <section class="faq-modern bg-grey">
+        <div class="container">
+            <div class="faq-intro wow fadeInUp" data-wow-delay="100ms">
+                <h2>Your Questions, Answered</h2>
+                <p>We have compiled the most common questions our clients ask. If you cannot find what you are looking for, reach out to us directly — we are always happy to help.</p>
+            </div>
+
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-6 faq-column">
+                    <!-- Q1 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="200ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq1" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-map-marker-alt"></i></span>
+                            <span class="q-text">What areas do you cover?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq1" class="collapse">
+                            <div class="faq-answer">
+                                <p>AJJ Simply Home Cleaning proudly serves <strong>Luton</strong> and the surrounding areas across Bedfordshire, including <strong>Dunstable</strong>, <strong>Houghton Regis</strong>, <strong>Hitchin</strong>, and all towns and villages within a 15-mile radius. We are a locally owned and operated company, which means we understand the specific needs of homes in this region.</p>
+                                <p>Not sure if we cover your postcode? Give us a quick call on <a href="tel:+447853831358">+44 7853 831358</a> or send a message via <a href="https://wa.me/447853831358" target="_blank">WhatsApp</a> and we will confirm straight away.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="250ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq2" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-calendar-check"></i></span>
+                            <span class="q-text">How do I book a cleaning service?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq2" class="collapse">
+                            <div class="faq-answer">
+                                <p>Booking is simple and takes less than two minutes. You have three easy options:</p>
+                                <ul>
+                                    <li><i class="fas fa-phone"></i><strong>Call us</strong> on <a href="tel:+447853831358">+44 7853 831358</a> for an instant quote</li>
+                                    <li><i class="fas fa-envelope"></i><strong>Email</strong> us at <a href="mailto:info@ajjsimplyhomeservices.co.uk">info@ajjsimplyhomeservices.co.uk</a></li>
+                                    <li><i class="fab fa-whatsapp"></i><strong>WhatsApp</strong> us on <a href="https://wa.me/447853831358" target="_blank">+44 7853 831358</a></li>
+                                </ul>
+                                <p>Alternatively, fill out our <a href="contact.html">contact form</a> and we will get back to you within 2 hours with a tailored, no-obligation quote.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="300ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq3" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-home"></i></span>
+                            <span class="q-text">What is included in a regular home clean?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq3" class="collapse">
+                            <div class="faq-answer">
+                                <p>Our <a href="regular-cleaning.html">Regular Home Cleaning</a> is a comprehensive service designed to keep your home consistently fresh and welcoming. Every visit includes:</p>
+                                <ul>
+                                    <li><i class="fas fa-check"></i>Dusting all surfaces, shelves, and ornaments</li>
+                                    <li><i class="fas fa-check"></i>Vacuuming carpets, rugs, and upholstery</li>
+                                    <li><i class="fas fa-check"></i>Mopping all hard floors</li>
+                                    <li><i class="fas fa-check"></i>Kitchen countertop and appliance exterior cleaning</li>
+                                    <li><i class="fas fa-check"></i>Full bathroom sanitization — toilets, sinks, showers, baths</li>
+                                    <li><i class="fas fa-check"></i>Emptying bins and replacing liners</li>
+                                    <li><i class="fas fa-check"></i>Making beds and tidying general areas</li>
+                                </ul>
+                                <p>We also tailor the checklist to your priorities. Want extra attention on the kitchen? Just let us know.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="350ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq4" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-spray-can"></i></span>
+                            <span class="q-text">Do I need to provide cleaning supplies?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq4" class="collapse">
+                            <div class="faq-answer">
+                                <p>No — our team arrives fully equipped with professional-grade, eco-friendly cleaning products and high-quality tools. You do not need to lift a finger.</p>
+                                <p>However, if you have specific preferences — such as allergy-sensitive products, your own favourite brands, or particular requirements for delicate surfaces — we are more than happy to use supplies you provide. Just mention this when you <a href="contact.html">book</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="400ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq5" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-shield-alt"></i></span>
+                            <span class="q-text">Are your cleaners insured and vetted?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq5" class="collapse">
+                            <div class="faq-answer">
+                                <p>Absolutely. Your safety and peace of mind are non-negotiable for us. Every cleaner on our team:</p>
+                                <ul>
+                                    <li><i class="fas fa-check"></i>Has passed a full <strong>DBS background check</strong></li>
+                                    <li><i class="fas fa-check"></i>Is covered by our comprehensive <strong>public liability insurance</strong></li>
+                                    <li><i class="fas fa-check"></i>Has completed our in-house <strong>training programme</strong></li>
+                                    <li><i class="fas fa-check"></i>Is fully referenced and identity-verified</li>
+                                </ul>
+                                <p>For regular clients, we aim to assign the <strong>same dedicated cleaner</strong> for every visit. This builds familiarity, trust, and a cleaner who truly understands your home.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /Left Column -->
+
+                <!-- Right Column -->
+                <div class="col-lg-6 faq-column">
+                    <!-- Q6 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="200ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq6" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-times-circle"></i></span>
+                            <span class="q-text">What is your cancellation policy?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq6" class="collapse">
+                            <div class="faq-answer">
+                                <p>We understand that plans change. We simply ask for <strong>24 hours' notice</strong> if you need to cancel or reschedule an appointment. This allows us to reallocate the slot to another client and adjust our team's schedule fairly.</p>
+                                <p>If you need to make a last-minute change, just call us on <a href="tel:+447853831358">+44 7853 831358</a> or send a WhatsApp message. We will always do our best to accommodate you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="250ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq7" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-credit-card"></i></span>
+                            <span class="q-text">How do I pay for services?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq7" class="collapse">
+                            <div class="faq-answer">
+                                <p>We offer flexible, convenient payment options to suit you:</p>
+                                <ul>
+                                    <li><i class="fas fa-university"></i><strong>Bank transfer</strong> — secure and simple</li>
+                                    <li><i class="fas fa-credit-card"></i><strong>Debit or credit card</strong> — accepted on the day</li>
+                                    <li><i class="fas fa-money-bill-wave"></i><strong>Cash</strong> — payable after each clean</li>
+                                </ul>
+                                <p>Payment is typically due on the day of service. For regular weekly or fortnightly clients, we can also set up a simple recurring arrangement to make things even easier.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="300ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq8" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-star"></i></span>
+                            <span class="q-text">Do you offer one-off cleaning services?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq8" class="collapse">
+                            <div class="faq-answer">
+                                <p>Yes — absolutely. While many of our clients choose regular cleaning, we also specialise in intensive one-off services for specific occasions:</p>
+                                <ul>
+                                    <li><i class="fas fa-check"></i><a href="deep-cleaning.html">Deep Cleaning</a> — a thorough top-to-bottom refresh</li>
+                                    <li><i class="fas fa-check"></i><a href="end-of-tenancy.html">End of Tenancy Cleaning</a> — inspection-ready, deposit-secure</li>
+                                    <li><i class="fas fa-check"></i><a href="special-occasion.html">Special Occasion Cleaning</a> — event-ready sparkle</li>
+                                </ul>
+                                <p>Each service can be booked as a standalone appointment with no ongoing commitment required.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="350ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq9" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-broom"></i></span>
+                            <span class="q-text">What is the difference between regular and deep cleaning?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq9" class="collapse">
+                            <div class="faq-answer">
+                                <p>Think of <a href="regular-cleaning.html">regular cleaning</a> as maintenance and <a href="deep-cleaning.html">deep cleaning</a> as restoration.</p>
+                                <p><strong>Regular cleaning</strong> covers routine tasks — dusting, vacuuming, mopping, kitchen wipe-downs, and bathroom sanitization. It is designed for weekly or fortnightly upkeep to keep your home consistently fresh.</p>
+                                <p><strong>Deep cleaning</strong> goes far beyond the surface. We tackle built-up grime in overlooked areas such as behind appliances, inside ovens, under furniture, skirting boards, and inside window frames. It is ideal for:</p>
+                                <ul>
+                                    <li><i class="fas fa-check"></i>First-time clients establishing a baseline</li>
+                                    <li><i class="fas fa-check"></i>Seasonal refreshes (spring clean)</li>
+                                    <li><i class="fas fa-check"></i>Post-renovation or post-building work</li>
+                                    <li><i class="fas fa-check"></i>Before or after hosting events</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="faq-item wow fadeInUp" data-wow-delay="400ms">
+                        <div class="faq-question" data-toggle="collapse" data-target="#faq10" aria-expanded="false">
+                            <span class="q-icon"><i class="fas fa-user-check"></i></span>
+                            <span class="q-text">Can I trust your cleaners in my home?</span>
+                            <span class="q-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div id="faq10" class="collapse">
+                            <div class="faq-answer">
+                                <p>Your trust is the foundation of our business. We would not expect anyone into our own homes without complete confidence — and we extend that same standard to you.</p>
+                                <p>Every cleaner is <strong>rigorously vetted</strong>, <strong>DBS-checked</strong>, and <strong>fully insured</strong>. For our regular cleaning clients, we prioritise sending the <strong>same cleaner every time</strong> so they become familiar with your home, your preferences, and your family.</p>
+                                <p>Have concerns or special instructions? You can speak directly with your assigned cleaner or reach our management team anytime on <a href="tel:+447853831358">+44 7853 831358</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /Right Column -->
+            </div>
+        </div>
+    </section><!-- /.faq-modern -->
+
+    <!-- CTA Section -->
+    <section class="cta-section cta-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="cta-content">
+                        <h2 class="wow fadeInLeft" data-wow-delay="0">Still Have Questions?</h2>
+                        <p class="wow fadeInLeft" data-wow-delay="200ms">Our friendly team is always ready to help. Reach out however suits you best.</p>
+                        <div class="contact-row" style="margin-top: 15px;">
+                            <a href="tel:+447853831358" class="contact-pill"><i class="fas fa-phone"></i>+44 7853 831358</a>
+                            <a href="https://wa.me/447853831358" class="contact-pill" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+                            <a href="mailto:info@ajjsimplyhomeservices.co.uk" class="contact-pill"><i class="fas fa-envelope"></i>Email Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-right wow fadeInRight" data-wow-delay="300ms">
+                    <a href="contact.html" class="default-btn">Contact Us <span></span></a>
+                </div>
+            </div>
+        </div>
+    </section><!-- /.cta-section -->
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row padding">
+                <div class="col-lg-3 col-md-6 sm-padding">
+                    <div class="footer-item">
+                        <a class='logo' href='index.html'><img src="assets/img/logo-dark.png" alt="AJJ Simply Home Cleaning"></a>
+                        <p>Trusted domestic cleaning across Luton and Bedfordshire. Every home deserves to feel fresh, comfortable, and perfectly maintained.</p>
+                        <ul class="certified">
+                            <li><img src="assets/img/certified-logo-1%402x.png" alt="Certified"></li>
+                            <li><img src="assets/img/certified-logo-2%402x.png" alt="Insured"></li>
+                            <li><img src="assets/img/certified-logo-3%402x.png" alt="Trusted"></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 sm-padding">
+                    <div class="footer-item">
+                        <h3>Get In Touch</h3>
+                        <p>Luton, Bedfordshire, United Kingdom</p>
+                        <p><a href="mailto:info@ajjsimplyhomeservices.co.uk">info@ajjsimplyhomeservices.co.uk</a></p>
+                        <p><a href="tel:+447853831358">+44 7853 831358</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 sm-padding">
+                    <div class="footer-item">
+                        <h3>Opening Hours</h3>
+                        <p>Monday - Friday: 7am - 4pm<br>Saturday - Sunday: 8am - 4pm</p>
+                        <ul class="footer-social">
+                            <li><a href="https://www.facebook.com/ajjsimplycleaning"><i class="fab fa-facebook"></i></a></li>
+                            <li><a href="https://www.instagram.com/ajjsimplycleaning"><i class="fab fa-instagram"></i></a></li>
+                            <li><a href="https://wa.me/447853831358"><i class="fab fa-whatsapp"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 sm-padding">
+                    <div class="footer-item">
+                        <h3>Quick Quote</h3>
+                        <form action="#" class="subscribe-form">
+                            <input type="email" name="email" id="subs-email" class="form-input" placeholder="Your email address...">
+                            <button type="submit" class="submit-btn"><i class="far fa-envelope"></i></button>
+                            <div id="subscribe-result">
+                                <p class="subscription-success"></p>
+                                <p class="subscription-error"></p>
+                            </div>
+                        </form>
+                        <p>We'll get back to you within 2 hours with a tailored quote.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <p class="copyright">&copy; <span id="currentYear"></span> AJJ Simply Home Cleaning. All rights reserved. <a href="#">Terms &amp; Conditions</a></p>
+                    <p class="corporate-info">AJJSIMPLYHOMECLEANING LTD &middot; Company No. 17346785 (England &amp; Wales) &middot; Registered in Luton, United Kingdom</p>
+                </div>
+            </div>
+        </div>
+    </footer><!-- /.footer-section -->
+
+    <div id="scrollup">
+        <button id="scroll-top" class="scroll-to-top"><i class="ti-angle-up"></i></button>
+    </div>
+
+    <script src="assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="assets/js/vendor/popper.min.js"></script>
+    <script src="assets/js/vendor/bootstrap.min.js"></script>
+    <script src="assets/js/vendor/waypoints.min.js"></script>
+    <script src="assets/js/vendor/slick.min.js"></script>
+    <script src="assets/js/vendor/headroom.min.js"></script>
+    <script src="assets/js/vendor/jquery.smoothscroll.min.js"></script>
+    <script src="assets/js/vendor/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/vendor/jquery.ajaxchimp.min.js"></script>
+    <script src="assets/js/vendor/jquery.mb.YTPlayer.min.js"></script>
+    <script src="assets/js/vendor/odometer.min.js"></script>
+    <script src="assets/js/vendor/jquery.nice-select.min.js"></script>
+    <script src="assets/js/vendor/simpleParallax.min.js"></script>
+    <script src="assets/js/vendor/wow.min.js"></script>
+    <script src="assets/js/contact.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
