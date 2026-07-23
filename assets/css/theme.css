@@ -329,6 +329,171 @@ a:hover { color: var(--color-primary); }
   box-shadow: var(--shadow-pink) !important;
 }
 
+/* --- Work Process: center icon properly inside its circle, stack above text --- */
+.work-pro-item {
+  text-align: center;
+  padding: 0 8px;
+}
+/* `display: flex` (block-level) so `margin: 0 auto` actually centers.
+   `inline-flex` ignores margin:auto and leaves the icon hard-left. */
+.work-pro-item i {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 22px !important;
+}
+.work-pro-item h3 {
+  margin-bottom: 12px;
+  font-family: 'Fredoka', sans-serif !important;
+  color: var(--color-secondary) !important;
+  font-size: 20px;
+}
+.work-pro-item p {
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* --- Service Card: center icon in circle, stack above text cleanly --- */
+.service-content {
+  text-align: center;
+}
+/* Use `display: flex` (block-level) so `margin: 0 auto` actually centers.
+   `inline-flex` ignores margin:auto, leaving the icon hard-left. */
+.service-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 22px !important;
+}
+.service-icon i,
+.service-icon svg {
+  display: block;
+  margin: 0 auto;
+  line-height: 1;
+}
+.service-content h3 {
+  margin: 0 auto 12px;
+}
+.service-content p {
+  margin: 0 auto;
+}
+
+/* --- CTA section.cta-2: reimagine as a clean info-bar layout with white copy --- */
+.cta-section.cta-2 {
+  background-image: url(../img/blue-bg.jpg) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  filter: hue-rotate(80deg) saturate(1.4) brightness(1.1);
+  padding: 70px 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section.cta-2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(92,58,82,0.55) 0%, rgba(125,88,114,0.45) 100%);
+  pointer-events: none;
+}
+.cta-section.cta-2::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(227, 109, 166, 0.18);
+  pointer-events: none;
+}
+.cta-section.cta-2 .cta-content {
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+.cta-section.cta-2 .cta-content h2 {
+  color: #fff !important;
+  font-family: 'Fredoka', sans-serif !important;
+  font-size: 38px !important;
+  line-height: 1.2 !important;
+  margin-bottom: 14px !important;
+  font-weight: 700 !important;
+}
+.cta-section.cta-2 .cta-content > p {
+  color: rgba(255,255,255,0.85) !important;
+  font-size: 16px !important;
+  margin-bottom: 22px !important;
+  max-width: 560px;
+  line-height: 1.6;
+}
+.cta-section.cta-2 .contact-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.cta-section.cta-2 .contact-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px !important;
+  background: rgba(255,255,255,0.12) !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  border-radius: var(--radius-full) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background .25s ease, transform .25s ease, border-color .25s ease;
+}
+.cta-section.cta-2 .contact-pill i {
+  color: var(--color-primary-light) !important;
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+}
+.cta-section.cta-2 .contact-pill:hover {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  transform: translateY(-2px);
+  color: #fff !important;
+}
+.cta-section.cta-2 .contact-pill:hover i {
+  color: #fff !important;
+}
+.cta-section.cta-2 .default-btn {
+  background: #fff !important;
+  color: var(--color-secondary) !important;
+  font-weight: 600 !important;
+  padding: 0 32px !important;
+  height: 52px !important;
+  line-height: 52px !important;
+  border-radius: var(--radius-full) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important;
+  display: inline-flex !important;
+  align-items: center;
+}
+.cta-section.cta-2 .default-btn:hover {
+  background: var(--color-primary) !important;
+  color: #fff !important;
+}
+.cta-section.cta-2 .default-btn span {
+  background: var(--color-primary) !important;
+}
+@media (max-width: 991px) {
+  .cta-section.cta-2 .cta-content { text-align: center; }
+  .cta-section.cta-2 .cta-content > p { margin-left: auto; margin-right: auto; }
+  .cta-section.cta-2 .contact-row { justify-content: center; }
+  .cta-section.cta-2 .col-lg-4 { text-align: center !important; margin-top: 24px; }
+}
+
 /* --- Counter Section --- */
 .counter-section { background: var(--color-secondary) !important; }
 
@@ -410,46 +575,50 @@ a:hover { color: var(--color-primary); }
 .footer-section {
   background: var(--color-secondary) !important;
   border-top: 4px solid var(--color-primary) !important;
+  color: #fff !important;
 }
 .footer-item h3,
 .footer-widget h3 {
   font-family: 'Fredoka', sans-serif !important;
-  color: var(--color-white) !important;
+  color: #fff !important;
   font-size: 18px !important;
   margin-bottom: 18px !important;
   letter-spacing: 0.3px;
 }
 .footer-item p {
-  color: rgba(255,255,255,0.72) !important;
+  color: #fff !important;
   line-height: 1.7 !important;
   font-size: 14px !important;
 }
-.footer-section a { color: rgba(255,255,255,0.75) !important; }
+.footer-section a { color: #fff !important; }
 .footer-section a:hover { color: var(--color-primary-light) !important; }
 .footer-social li a {
   background: rgba(255,255,255,0.08) !important;
   border-radius: var(--radius-full) !important;
-  color: var(--color-white) !important;
+  color: #fff !important;
 }
 .footer-social li a:hover {
   background: var(--color-primary) !important;
-  color: var(--color-white) !important;
+  color: #fff !important;
 }
 .footer-section .copyright {
   border-top: 1px solid rgba(255,255,255,0.1) !important;
+  color: #fff !important;
 }
 .footer-section .copyright a {
-  color: rgba(255,255,255,0.55) !important;
+  color: #fff !important;
 }
 .footer-section .copyright a:hover {
   color: var(--color-primary-light) !important;
 }
 .footer-section .corporate-info {
-  color: rgba(255,255,255,0.4) !important;
+  color: #fff !important;
 }
 .footer-section .widget-contact li {
-  color: rgba(255,255,255,0.7) !important;
+  color: #fff !important;
 }
+.footer-social li { color: #fff !important; }
+.footer-social li a { color: #fff !important; }
 
 /* --- Scroll to Top --- */
 .scroll-to-top {
