@@ -1,7 +1,7 @@
 /* ==========================================================================
    Slider Section
    ========================================================================== */
-.slider-content-wrap{ height: 650px; }
+.slider-content-wrap{ height: 650px; position: relative; }
 .dl-slider .overlay{
 	background-color: rgba(0,0,0,0.3);
 	width: 100%;
@@ -26,8 +26,29 @@
 	z-index: -1;
 }
 .dl-slider .dl-caption{
-	color: #5C3A52;
+	color: #fff;
 	font-family: "Poppins", sans-serif;
+}
+/* Dark left-side gradient overlay so text is always legible over any background image. */
+.dl-slider .slider-content-wrap::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 60%;
+	height: 100%;
+	background: linear-gradient(to right,
+		rgba(40, 25, 35, 0.78) 0%,
+		rgba(40, 25, 35, 0.62) 35%,
+		rgba(40, 25, 35, 0.25) 70%,
+		rgba(40, 25, 35, 0) 100%);
+	z-index: 1;
+	pointer-events: none;
+}
+.dl-slider .slider-content{
+	position: relative;
+	z-index: 2;
+	padding-left: 20px;
 }
 .dl-slider .dl-caption .inner-layer{
 	display: inline-block;
@@ -44,7 +65,7 @@
     line-height: 26px;
     height: 26px;
     font-weight: 700;
-    color: #E36DA6;
+    color: #F7B8D6;
     letter-spacing: 0;
     visibility: inherit;
     transition: none 0s ease 0s;
@@ -58,18 +79,16 @@
     max-width: none;
     opacity: 1;
     margin-bottom: 20px;
+    text-shadow: 0 2px 8px rgba(40, 25, 35, 0.6);
 }
 .dl-slider .dl-caption.big{
     white-space: nowrap;
     font-size: 62px;
     line-height: 66px;
     font-weight: 700;
-    color: #5C3A52;
+    color: #fff;
     letter-spacing: -1px;
-}
-.dl-slider .slider-content{
-    position: relative;
-    padding-left: 20px;
+    text-shadow: 0 3px 14px rgba(40, 25, 35, 0.7), 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 .dl-slider .dl-caption.small{
     font-family: "Poppins",sans-serif;
@@ -77,8 +96,9 @@
     font-weight: 500;
     letter-spacing: -0.2px;
     line-height: 28px;
-    color: #6B5B66;
+    color: #fff;
     margin-top: 5px;
+    text-shadow: 0 2px 10px rgba(40, 25, 35, 0.7), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 .dl-slider .dl-btn-group{
 	margin-top: 25px;
@@ -98,6 +118,7 @@
     padding: 0 30px;
     line-height: 45px;
     border-radius: 3px;
+    box-shadow: 0 4px 14px rgba(40, 25, 35, 0.45);
 }
 .dl-slider .dl-btn i{
     margin-left: 5px;
