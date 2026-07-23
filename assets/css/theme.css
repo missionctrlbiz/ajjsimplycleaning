@@ -253,6 +253,48 @@ a:hover { color: var(--color-primary); }
   color: var(--color-secondary) !important;
   font-family: 'Poppins', sans-serif !important;
 }
+/* --- CTA content: stack icon above heading, not side-by-side --- */
+.cta-content img {
+  display: block !important;
+  margin: 0 auto 20px !important;
+}
+.cta-content h2 {
+  display: block !important;
+  width: 100% !important;
+  clear: both !important;
+}
+
+/* --- 'Since 2026' exp-box: large primary year, established tagline, italic location --- */
+.about-bg-wrap .exp-box {
+  text-align: center;
+}
+.about-bg-wrap .exp-box .exp-year {
+  display: block;
+  font-family: 'Fredoka', sans-serif !important;
+  font-size: 64px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: var(--color-primary) !important;
+  margin-bottom: 6px;
+}
+.about-bg-wrap .exp-box .exp-tagline {
+  display: block;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: var(--color-text-dark) !important;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+.about-bg-wrap .exp-box .exp-loc {
+  display: block;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-style: italic;
+  color: var(--color-text) !important;
+  margin: 0;
+}
 .about-bg-wrap .img-2 { border-radius: var(--radius-lg) !important; }
 .about-btn li .whatsapp i { color: #25d366 !important; }
 .about-btn li .whatsapp { color: var(--color-secondary) !important; }
@@ -649,4 +691,224 @@ a:hover { color: var(--color-primary); }
 }
 .service-carousel .slick-list {
   overflow: visible;
+}
+
+/* ==========================================================================
+   AJJ Animations — word-by-word, scroll reveal, logo glimmer, chat launcher
+   Matches the kinzocleaning.co.uk feel without copying their code.
+   ========================================================================== */
+
+/* --- Word-by-word keyframes --- */
+@keyframes wordFadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes wordFadeLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes wordFadeRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* --- Word-by-word reveal container & words --- */
+.word-reveal {
+  display: inline-block;
+  overflow: hidden;
+}
+.word-reveal .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .55s cubic-bezier(.2,.7,.2,1),
+              transform .55s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.word-reveal.word-fade-left .word  { transform: translateX(-40px); }
+.word-reveal.word-fade-right .word { transform: translateX(40px); }
+.word-reveal.is-visible .word {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+/* Stagger delays — kinzo uses ~0.1s between words; we use 0.08s for a snappier feel */
+.word-reveal .word:nth-child(1)  { transition-delay: 0.00s; }
+.word-reveal .word:nth-child(2)  { transition-delay: 0.08s; }
+.word-reveal .word:nth-child(3)  { transition-delay: 0.16s; }
+.word-reveal .word:nth-child(4)  { transition-delay: 0.24s; }
+.word-reveal .word:nth-child(5)  { transition-delay: 0.32s; }
+.word-reveal .word:nth-child(6)  { transition-delay: 0.40s; }
+.word-reveal .word:nth-child(7)  { transition-delay: 0.48s; }
+.word-reveal .word:nth-child(8)  { transition-delay: 0.56s; }
+.word-reveal .word:nth-child(9)  { transition-delay: 0.64s; }
+.word-reveal .word:nth-child(10) { transition-delay: 0.72s; }
+.word-reveal .word:nth-child(n+11) { transition-delay: 0.80s; }
+
+/* --- Description / subheading supplementary reveals (lag the heading) --- */
+.description-reveal,
+.subheading-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease .25s, transform .6s ease .25s;
+}
+.description-reveal.is-visible,
+.subheading-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Section-level scroll reveal fallback --- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Logo glimmer / shine (hover + 5s interval) --- */
+@keyframes logoShimmer {
+  0%   { transform: translateX(-160%) skewX(-20deg); }
+  60%  { transform: translateX(160%)  skewX(-20deg); }
+  100% { transform: translateX(160%)  skewX(-20deg); }
+}
+.header-logo a {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+.header-logo a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(115deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0) 30%,
+    rgba(255,255,255,.65) 50%,
+    rgba(255,255,255,0) 70%,
+    rgba(255,255,255,0) 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 2;
+}
+.header-logo a:hover::before,
+.header-logo a.is-glimmering::before {
+  animation: logoShimmer 1.2s ease forwards;
+}
+
+/* --- Chat launcher (floating, sits above scroll-to-top) --- */
+@keyframes chatPulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(227,109,166,.35), 0 0 0 0 rgba(227,109,166,.55); }
+  50%      { box-shadow: 0 6px 18px rgba(227,109,166,.35), 0 0 0 12px rgba(227,109,166,0); }
+}
+
+/* Launcher matches the scroll-to-top button: 45px diameter.
+   Three small circles "release" upward from it when tapped, each 45px wide,
+   exactly the same radius as .scroll-to-top (border-radius: 50%). */
+.chat-launcher {
+  position: fixed;
+  right: 30px;
+  bottom: 88px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(227,109,166,.35);
+  cursor: pointer;
+  z-index: 998;
+  user-select: none;
+  transition: transform .25s ease, background .25s ease;
+}
+.chat-launcher:hover  { transform: scale(1.06); background: var(--color-primary-hover); }
+.chat-launcher:focus-visible { outline: 3px solid var(--color-primary-light); outline-offset: 2px; }
+.chat-launcher.is-pulsing { animation: chatPulse 2.4s infinite; }
+.chat-launcher i { line-height: 1; pointer-events: none; }
+
+/* Three floating circles, stacked vertically above the launcher.
+   Hidden (collapsed inside the launcher) by default; released on toggle. */
+.chat-circles {
+  position: fixed;
+  right: 30px;
+  bottom: 88px;
+  width: 45px;
+  height: 45px;
+  z-index: 997;
+  pointer-events: none;
+}
+.chat-circle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(74,47,68,.18);
+  opacity: 0;
+  transform: translateY(0) scale(.2);
+  pointer-events: none;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1),
+              opacity .25s ease,
+              background .2s ease;
+}
+.chat-circle:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(var(--ty)) scale(1) !important;
+}
+.chat-circle i { line-height: 1; pointer-events: none; }
+
+/* When open, each circle releases upward with a stagger.
+   Spacing matches the launcher's 45px so the circles stack neatly. */
+.chat-circles.is-open .chat-circle { pointer-events: auto; }
+.chat-circles.is-open .chat-circle:nth-child(1) { --ty: -60px;  opacity: 1; transform: translateY(-60px)  scale(1); transition-delay: .05s; }
+.chat-circles.is-open .chat-circle:nth-child(2) { --ty: -120px; opacity: 1; transform: translateY(-120px) scale(1); transition-delay: .12s; }
+.chat-circles.is-open .chat-circle:nth-child(3) { --ty: -180px; opacity: 1; transform: translateY(-180px) scale(1); transition-delay: .19s; }
+
+/* Distinct accent colors per circle for quick recognition */
+.chat-circle.is-phone    { background: #E36DA6; }
+.chat-circle.is-email    { background: #B98AC9; }
+.chat-circle.is-whatsapp { background: #25d366; }
+.chat-circle.is-phone:hover,
+.chat-circle.is-email:hover,
+.chat-circle.is-whatsapp:hover { background: var(--color-primary-hover); }
+
+/* Small tooltip on hover, anchored above each circle */
+.chat-circle::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-secondary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.chat-circle:hover::before { opacity: 1; }
+
+@media (max-width: 480px) {
+  .chat-launcher,
+  .chat-circles { right: 16px; bottom: 80px; }
 }
