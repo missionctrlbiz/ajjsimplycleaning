@@ -704,6 +704,70 @@
             launcher.classList.add('is-pulsing');
         }
 
+        // --- 7. Before/After comparison slider.
+        // Markup pattern (server-rendered):
+        //   <div class="ba-slider" data-ba-before="..." data-ba-after="..." data-ba-start="50">
+        //     <img class="ba-before" src="..." alt="Before">
+        //     <img class="ba-after"  src="..." alt="After">
+        //     <div class="ba-handle"></div>
+        //     <div class="ba-label ba-label-before">Before</div>
+        //     <div class="ba-label ba-label-after">After</div>
+        //   </div>
+        document.querySelectorAll('.ba-slider').forEach(function (slider) {
+            var after = slider.querySelector('.ba-after');
+            var handle = slider.querySelector('.ba-handle');
+            if (!after || !handle) return;
+
+            var dragging = false;
+            var percent = parseFloat(slider.dataset.baStart || '50');
+            applyPercent(percent);
+
+            function applyPercent(p) {
+                percent = Math.max(0, Math.min(100, p));
+                after.style.clipPath = 'inset(0 0 0 ' + percent + '%)';
+                handle.style.left = percent + '%';
+            }
+
+            function pointerXToPercent(clientX) {
+                var rect = slider.getBoundingClientRect();
+                return ((clientX - rect.left) / rect.width) * 100;
+            }
+
+            slider.addEventListener('mousedown', function (e) {
+                dragging = true;
+                applyPercent(pointerXToPercent(e.clientX));
+                e.preventDefault();
+            });
+            document.addEventListener('mousemove', function (e) {
+                if (!dragging) return;
+                applyPercent(pointerXToPercent(e.clientX));
+            });
+            document.addEventListener('mouseup', function () { dragging = false; });
+
+            slider.addEventListener('touchstart', function (e) {
+                dragging = true;
+                applyPercent(pointerXToPercent(e.touches[0].clientX));
+            }, { passive: true });
+            slider.addEventListener('touchmove', function (e) {
+                if (!dragging) return;
+                applyPercent(pointerXToPercent(e.touches[0].clientX));
+            }, { passive: true });
+            slider.addEventListener('touchend', function () { dragging = false; });
+
+            // Keyboard accessibility
+            slider.setAttribute('tabindex', '0');
+            slider.setAttribute('role', 'slider');
+            slider.setAttribute('aria-label', slider.dataset.baLabel || 'Before and after comparison');
+            slider.setAttribute('aria-valuemin', '0');
+            slider.setAttribute('aria-valuemax', '100');
+            slider.setAttribute('aria-valuenow', String(Math.round(percent)));
+            slider.addEventListener('keydown', function (e) {
+                var step = e.shiftKey ? 10 : 2;
+                if (e.key === 'ArrowLeft')  { applyPercent(percent - step); slider.setAttribute('aria-valuenow', String(Math.round(percent))); }
+                if (e.key === 'ArrowRight') { applyPercent(percent + step); slider.setAttribute('aria-valuenow', String(Math.round(percent))); }
+            });
+        });
+
     });
 
 

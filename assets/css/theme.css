@@ -1130,3 +1130,96 @@ a:hover { color: var(--color-primary); }
   .chat-launcher,
   .chat-circles { right: 16px; bottom: 80px; }
 }
+
+/* ==========================================================================
+   Before / After Comparison Slider
+   A draggable handle that wipes one image over another.
+   ========================================================================== */
+.ba-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  user-select: none;
+  cursor: ew-resize;
+  background: var(--color-bg-soft);
+}
+.ba-slider img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.ba-slider .ba-after {
+  clip-path: inset(0 0 0 50%);
+}
+.ba-slider .ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+.ba-slider .ba-handle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.ba-slider .ba-handle::after {
+  content: "‹ ›";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  letter-spacing: -2px;
+  line-height: 1;
+  z-index: 4;
+}
+.ba-slider .ba-label {
+  position: absolute;
+  top: 14px;
+  background: rgba(40, 25, 35, 0.75);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+}
+.ba-slider .ba-label-before { left: 14px; }
+.ba-slider .ba-label-after  { right: 14px; }
+
+/* Card-sized slider variant (more compact, used in service-card slots) */
+.ba-slider.ba-slider-card {
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-md);
+}
+.ba-slider.ba-slider-card .ba-label { font-size: 9px; padding: 3px 8px; }
+.ba-slider.ba-slider-card .ba-handle::before { width: 32px; height: 32px; }
+.ba-slider.ba-slider-card .ba-handle::after  { font-size: 13px; }
+
