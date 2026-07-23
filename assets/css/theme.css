@@ -323,6 +323,16 @@ a:hover { color: var(--color-primary); }
 .feature-item svg g { fill: var(--color-primary) !important; }
 .feature-item .feature-icon svg path { fill: var(--color-primary) !important; }
 
+/* --- Features section: use AI character image instead of template stock --- */
+.features-bg {
+  background-image: url(../img/character-1-black-woman.jpg) !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+@media (max-width: 992px) {
+  .features-bg { background-image: none !important; }
+}
+
 /* --- Work Process --- */
 .work-pro-item i {
   background: var(--color-primary) !important;
@@ -778,8 +788,41 @@ a:hover { color: var(--color-primary); }
 .project-item {
   border-radius: var(--radius-lg) !important;
   overflow: hidden !important;
+  aspect-ratio: 2/3 !important;
+  display: block !important;
+}
+.project-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+.project-inner {
+  width: 100% !important;
+  height: 100% !important;
 }
 .project-overlay { border-radius: var(--radius-lg) !important; }
+
+/* --- Service Cards: match portrait aspect ratio --- */
+.service-card {
+  aspect-ratio: 2/3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.service-card .service-thumb {
+  flex: 0 0 60% !important;
+  overflow: hidden !important;
+}
+.service-card .service-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+.service-card .service-content {
+  flex: 1 1 auto !important;
+}
 
 /* --- Sponsor / Brand Logo --- */
 .sponsor-item img {

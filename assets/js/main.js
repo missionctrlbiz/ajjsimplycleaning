@@ -515,15 +515,19 @@
     $(function () {
 
         // --- 1. splitWords: wrap each whitespace-separated token in a <span class="word">.
-        // Recursively walks into child elements so wrapping works on
-        // `<h3><a>Text</a></h3>`. Preserves <br> and is idempotent.
+        // Recursively walks into structural child elements (a, p, headings, div, etc.)
+        // but does NOT recurse into <span> — those are always styled wrappers
+        // (badges, tags, labels) that need to keep their layout intact.
         function splitWords(el) {
             if (!el || el.dataset.wordSplit === 'done') return;
             if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
             // Walk children first (depth-first) so links/etc get split too.
-            // Snapshot because we may mutate the live list.
+            // Skip <span> descendants: they're styled wrappers (badges, icons)
+            // and their inner text shouldn't become animated .word spans.
             Array.prototype.slice.call(el.childNodes).forEach(function (node) {
-                if (node.nodeType === 1) splitWords(node);
+                if (node.nodeType === 1 && node.tagName !== 'SPAN') {
+                    splitWords(node);
+                }
             });
             // Now wrap text nodes at this level.
             var replacements = [];

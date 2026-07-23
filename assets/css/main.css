@@ -1907,7 +1907,7 @@ button {
 }
 
 .service-content h3 {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     margin-bottom: 12px;
     color: #5C3A52;
@@ -1926,17 +1926,18 @@ button {
 
 .service-content .read-more {
     background-color: #B98AC9;
-    width: 50px;
-    height: 50px;
-    line-height: 50px;
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
     text-align: center;
     color: #fff;
     border-radius: 50%;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 15px;
     position: relative;
     margin-top: 20px;
-    margin-bottom: -25px;
     -webkit-transition: all .2s cubic-bezier(.37, .31, .2, .85);
     transition: all .2s cubic-bezier(.37, .31, .2, .85);
 }
